@@ -24,7 +24,7 @@ class TrainLoop:
         self.test_data = test_data
         self.device = world.device
         
-        self.diffusion = create_diffusion(world, train_data.pad)
+        self.diffusion = create_diffusion(world, train_data.pad, train_data=train_data)
         self.model = model
         self.lr = self.world.args.lr
         self.opt = optim.Adam(self.model.parameters(), 

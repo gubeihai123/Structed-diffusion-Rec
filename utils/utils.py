@@ -32,14 +32,14 @@ def collate_fn(batch_input):
         'mask': mask,
     }
     
-def create_diffusion(world, pad_dim):
+def create_diffusion(world, pad_dim, train_data=None):
     sigma_min = world.args.sigma_min
     sigma_max = world.args.sigma_max
     schedule_type = world.args.schedule_type
     noise_schedule = create_noise_schedule(sigma_min, sigma_max, schedule_type)
     
     if world.diffusion_type == "absorb":
-        return DiscreteDiffusionAbsorb(world, noise_schedule, pad_dim)
+        return DiscreteDiffusionAbsorb(world, noise_schedule, pad_dim, train_data=train_data)
 
 def update_ema(target_params, source_params, rate=0.99):
     """

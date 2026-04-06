@@ -48,6 +48,16 @@ parser.add_argument('--ema_rate', type=float, default=10, help='0.999')
 parser.add_argument('--tau', type=float, default=0.4, help='0.4')
 parser.add_argument('--ssl_loss_lambda', type=float, default=1.0, help='ssl_loss_lambda')
 
+parser.add_argument('--anti_pop_enable', type=bool, default=True, help='enable anti-popularity structural coupling')
+parser.add_argument('--anti_pop_alpha', type=float, default=0.7, help='anti-popularity exponent alpha')
+parser.add_argument('--anti_pop_tau', type=float, default=0.5, help='temperature tau in anti-popularity weighting')
+parser.add_argument('--anti_pop_lambda', type=float, default=0.1, help='coupling strength lambda')
+parser.add_argument('--anti_pop_topk', type=int, default=64, help='top-k sparse neighbors for structural coupling')
+parser.add_argument('--anti_pop_pop_floor', type=float, default=1e-3, help='minimum popularity used in structural denominator')
+parser.add_argument('--anti_pop_logit_clip', type=float, default=20.0, help='clip range for structural logits before softmax')
+parser.add_argument('--anti_pop_coupling_mode', type=str, default='interpolate', help='available: [interpolate, protect]')
+parser.add_argument('--anti_pop_sampling_scale', type=float, default=0.0, help='structural coupling scale used during sampling')
+
 args = parser.parse_args()
 
 device = (

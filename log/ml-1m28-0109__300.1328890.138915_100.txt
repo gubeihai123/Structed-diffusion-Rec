@@ -1,0 +1,39 @@
+seed:42
+core:5
+dataset:ml-1m
+epoches:1000
+batch_size:1024
+test_batch_size:2048
+lr:0.0001
+ui_n_layers:3
+weight_decay:0.0001
+ui_dropout:True
+keep_prob_ui:0.9
+schedule_type:linear
+sigma_min:0.0001
+sigma_max:1.0
+num_step:30
+item_freq_lambda:0.8
+gaussian_scale:10
+consistency_mode:euler_solver
+consistency_scale:5
+consistency_loss_lambda:0.15
+beta_consistency:0.7
+consistency_loss_type:cross_entropy
+dpo_loss_type:None
+dpo_mode:None
+dpo_gamma:None
+dpo_lamda:None
+aggregation_type:mean
+timestep:layerwise
+sampling_scale:3
+sampling_type:recover
+sampling_num_step:5
+ema_rate:0.99
+tau:0.6
+ssl_loss_lambda:0.1
+topks:[20,10,5]
+emb_dim:256
+recall:[0.205085, 0.132889, 0.084171]
+precision:[0.074209, 0.091997, 0.111384]
+ndcg:[0.158016, 0.138915, 0.133047]

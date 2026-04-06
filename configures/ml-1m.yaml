@@ -30,6 +30,12 @@ ema_rate: 0.99
 ssl_loss_lambda: 0.1
 tau: 0.6 # 0.6
 
+anti_pop_enable: True
+anti_pop_alpha: 0.1
+anti_pop_tau: 1.0
+anti_pop_lambda: 0.3
+anti_pop_topk: 128
+
 sampling_scale: 3 
 sampling_type: recover  # agg
 sampling_num_step: 5
